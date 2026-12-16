@@ -13,7 +13,7 @@
   padding: clamp(1rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem);
   background-color: var(--ground);
   background-image:
-    linear-gradient(180deg, rgb(238 242 248 / 0.55), rgb(238 242 248 / 0.82)),
+    linear-gradient(180deg, rgb(245 245 245 / 0.55), rgb(245 245 245 / 0.82)),
     url("../assets/images/loginbg_light-Dow2JmjG.png");
   background-size: cover;
   background-position: center;
@@ -145,7 +145,7 @@
   width: 2rem;
   height: 2rem;
   border-radius: var(--radius-stamp);
-  border: 1px solid rgb(156 198 255 / 0.55);
+  border: 1px solid rgb(229 185 60 / 0.6);
   color: var(--on-shell-accent);
   font-family: var(--font-mono);
   font-weight: 500;

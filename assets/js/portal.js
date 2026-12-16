@@ -37,7 +37,7 @@
     if (themeMeta)
       themeMeta.setAttribute(
         "content",
-        theme === "dark" ? "#0a101e" : lightMetaColor,
+        theme === "dark" ? "#121212" : lightMetaColor,
       );
     if (themeButton) {
       const dark = theme === "dark";
