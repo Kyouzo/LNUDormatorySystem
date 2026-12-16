@@ -43,7 +43,7 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Ledger-green filled action for the single main task on a surface.",
+      "description": "Ledger-blue filled action for the single main task on a surface.",
       "html": "<button class=\"ds-btn-primary\">Upload a receipt</button>",
       "css": ".ds-btn-primary { min-height: 44px; padding: 0.6rem 1.1rem; border: 1px solid #15563f; border-radius: 10px; background: #15563f; color: #fff; font: 600 0.9375rem/1.25 'Public Sans', system-ui, sans-serif; cursor: pointer; transition: background-color 150ms cubic-bezier(0.16,1,0.3,1), scale 150ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { background: #0f4331; } .ds-btn-primary:focus-visible { outline: 2px solid #1a7a58; outline-offset: 2px; } .ds-btn-primary:active { scale: 0.98; }"
     },
@@ -91,7 +91,7 @@
       "name": "Status Panel",
       "kind": "card",
       "refersTo": "status-chip",
-      "description": "Flat ledger-green cover sheet with a double-ruled foot and white state stamp.",
+      "description": "Flat ledger-blue cover sheet with a double-ruled foot and white state stamp.",
       "html": "<section class=\"ds-status\"><div><h2>Maria Santos</h2><p>Dormer QR pass · Room 3-16</p></div><span class=\"ds-status-chip\">IN</span></section>",
       "css": ".ds-status { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.25rem; padding: 1.4rem 1.6rem; border: 1px solid #0d3528; border-bottom: 3px double rgb(255 255 255 / 0.3); border-radius: 14px; background: #0d3528; color: #f4f7f2; font-family: 'Public Sans', system-ui, sans-serif; } .ds-status h2 { margin: 0 0 0.3rem; color: #fff; font-size: 1.25rem; font-weight: 600; } .ds-status p { margin: 0; color: #d2e6d9; font-size: 0.875rem; } .ds-status-chip { padding: 0.28rem 0.6rem; border: 1px solid #f4f7f2; border-radius: 4px; box-shadow: inset 0 0 0 2px #0d3528, inset 0 0 0 3px #f4f7f2; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; }"
     },
@@ -106,9 +106,9 @@
   ],
   "narrative": {
     "northStar": "Dormitory Record Book",
-    "overview": "The portal is a working ledger, not a brochure. Its shell is ledger-green book cloth, the ground is green-tinted paper, and every record sits on a white sheet with one crisp rule and no shadow. Structure carries the authority: double-rule ledger headings, squared double-ring stamps for state, tabular figures for IDs and dates, and one tabular mono face where a number must be read digit by digit. Nothing is decorative that could be a record.\n\nThe register is Operate mode: a workhorse sans at a tight, fixed rem scale, flat surfaces, standard product controls in sentence case, 150–200ms state transitions, and a second neutral layer (the darker green rail) to separate navigation from content. Motion is limited to one quiet hero entrance, hover/press micro-feedback, and the theme cross-fade; there is no scroll choreography, parallax, tilt or card reveal.\n\nThe world stays grounded in the subject: a university dormitory office that keeps gate passes, room checks, payment receipts and conduct records. The LNU seal anchors the rail and auth panel, the faint curved facade line art is the only background texture, and the QR gate pass stays a real scan target — dark ink on white paper in both themes.",
+    "overview": "The portal is a working ledger, not a brochure. Its shell is ledger-blue book cloth, the ground is blue-tinted paper, and every record sits on a white sheet with one crisp rule and no shadow. Structure carries the authority: double-rule ledger headings, squared double-ring stamps for state, tabular figures for IDs and dates, and one tabular mono face where a number must be read digit by digit. Nothing is decorative that could be a record.\n\nThe register is Operate mode: a workhorse sans at a tight, fixed rem scale, flat surfaces, standard product controls in sentence case, 150–200ms state transitions, and a second neutral layer (the darker blue rail) to separate navigation from content. Motion is limited to one quiet hero entrance, hover/press micro-feedback, and the theme cross-fade; there is no scroll choreography, parallax, tilt or card reveal.\n\nThe world stays grounded in the subject: a university dormitory office that keeps gate passes, room checks, payment receipts and conduct records. The LNU seal anchors the rail and auth panel, the faint curved facade line art is the only background texture, and the QR gate pass stays a real scan target — dark ink on white paper in both themes.",
     "keyCharacteristics": [
-      "Ledger-green book-cloth shell, green-tinted paper ground, white ruled panels.",
+      "Ledger-blue book-cloth shell, blue-tinted paper ground, white ruled panels.",
       "Flat: panels carry a single 1px border and no shadow; depth comes from tonal layering only.",
       "Squared double-rule ink stamps (4px radius) for every state, badge and chip; pills only for small controls.",
       "Public Sans for everything; Roboto Mono only for student IDs, codes and timestamps.",
@@ -130,7 +130,7 @@
       "Do leave --navy-900 and the QR frame untouched when theming.",
       "Do keep motion to state feedback of 150–200ms plus the single hero entrance, with prefers-reduced-motion respected.",
       "Do use the real LNU seal and facade line art; never replacement clip art.",
-      "Do invert the primary button to paper-white fill with shell-deep ink on green shell surfaces (hero band, status panel, auth aside)."
+      "Do invert the primary button to paper-white fill with shell-deep ink on blue shell surfaces (hero band, status panel, auth aside)."
     ],
     "donts": [
       "Don't reintroduce navy/gold gradients, glass/blur, gradient text, hard offset shadows, progress rings or sparklines.",

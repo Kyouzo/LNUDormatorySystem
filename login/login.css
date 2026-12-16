@@ -1,7 +1,7 @@
 /* ==========================================================================
    Sign-in / registration shell (page-scoped; used by login.html and
    registration/register.html). Builds on assets/css/portal.css tokens.
-   World: Dormitory Record Book — green book-cloth aside, white record card,
+   World: Dormitory Record Book — blue book-cloth aside, white record card,
    the faint LNU facade line art sits on the paper ground behind the card.
    ========================================================================== */
 .login-page {
@@ -13,13 +13,13 @@
   padding: clamp(1rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem);
   background-color: var(--ground);
   background-image:
-    linear-gradient(180deg, rgb(241 244 236 / 0.55), rgb(241 244 236 / 0.82)),
+    linear-gradient(180deg, rgb(238 242 248 / 0.55), rgb(238 242 248 / 0.82)),
     url("../assets/images/loginbg_light-Dow2JmjG.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
-/* Dark: same line art, inverted and faint on green-black (fixed layer, no attachment jank). */
+/* Dark: same line art, inverted and faint on blue-black (fixed layer, no attachment jank). */
 :root[data-theme="dark"] .login-page {
   position: relative;
   isolation: isolate;
@@ -66,7 +66,7 @@
   grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
 }
 
-/* ---------- Left: ledger-green register board ---------- */
+/* ---------- Left: ledger-blue register board ---------- */
 .login-aside {
   position: relative;
   isolation: isolate;
@@ -84,7 +84,7 @@
   position: relative;
   z-index: 1;
 }
-/* Content block centres in the tall green board so the aside never reads hollow. */
+/* Content block centres in the tall blue board so the aside never reads hollow. */
 .login-aside > div {
   margin-block: auto;
 }
@@ -145,7 +145,7 @@
   width: 2rem;
   height: 2rem;
   border-radius: var(--radius-stamp);
-  border: 1px solid rgb(143 216 184 / 0.55);
+  border: 1px solid rgb(156 198 255 / 0.55);
   color: var(--on-shell-accent);
   font-family: var(--font-mono);
   font-weight: 500;

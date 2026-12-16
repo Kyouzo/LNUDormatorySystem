@@ -1,6 +1,6 @@
 /* ==========================================================================
    LNU Dormitory Portal — shared design system
-   World: Dormitory Record Book. Ledger-green book-cloth shell, green-tinted
+   World: Dormitory Record Book. Ledger-blue book-cloth shell, blue-tinted
    paper ground, white record panels with a single 1px rule, ink text,
    double-rule ledger headings, squared double-ring state stamps, tabular
    figures. Public Sans workhorse sans; Roboto Mono only for codes and IDs.
@@ -9,38 +9,38 @@
 
 /* ---------- 1. Tokens ---------- */
 :root {
-  /* Shell — ledger-green book cloth */
-  --shell: #0d3528;
-  --shell-deep: #09261c;
-  --shell-raise: #134635;
-  --on-shell: #f4f7f2;
-  --on-shell-muted: #d2e6d9;
-  --on-shell-accent: #8fd8b8;
+  /* Shell — ledger-blue book cloth */
+  --shell: #0b2a66;
+  --shell-deep: #071c46;
+  --shell-raise: #143a82;
+  --on-shell: #f2f6fc;
+  --on-shell-muted: #c5d5ee;
+  --on-shell-accent: #9cc6ff;
 
   /* Paper & ink */
-  --ground: #f1f4ec;
-  --ground-deep: #e7ece1;
+  --ground: #eef2f8;
+  --ground-deep: #e2e8f2;
   --paper: #ffffff;
-  --paper-2: #f1f4ec;
-  --paper-3: #f7f9f4;
-  --ink: #14231c;
-  --ink-2: #2f4038;
-  --muted: #56675e;
-  --line: #d8e0d6;
-  --line-strong: #b9c6b8;
-  --line-hover: #7e9585;
-  --placeholder: #5f7268;
+  --paper-2: #f1f4f9;
+  --paper-3: #f7f9fc;
+  --ink: #101b2e;
+  --ink-2: #2c3a52;
+  --muted: #52607a;
+  --line: #d5dce8;
+  --line-strong: #b4c0d4;
+  --line-hover: #7d92b2;
+  --placeholder: #5d6d88;
 
   /* Action & focus */
-  --accent: #15563f;
-  --accent-deep: #0f3a2c;
-  --accent-hover: #0c3d2d;
-  --accent-soft: #e3efe8;
-  --focus: #1a7a58;
-  --ring: rgb(21 86 63 / 0.18);
-  --select-bg: #cfe9dc;
-  --action-bg: #15563f;
-  --action-bg-hover: #0f4331;
+  --accent: #1a4fa0;
+  --accent-deep: #123a78;
+  --accent-hover: #123c7e;
+  --accent-soft: #e2ebf8;
+  --focus: #2a6fd6;
+  --ring: rgb(26 79 160 / 0.18);
+  --select-bg: #cfe0f7;
+  --action-bg: #1a4fa0;
+  --action-bg-hover: #143f82;
   --action-fg: #ffffff;
 
   /* State inks — each with its pale tint; text pairs >= 4.5:1 */
@@ -54,17 +54,17 @@
   --info-soft: #e4edf8;
 
   /* Data series */
-  --series-1: #15563f;
+  --series-1: #1a4fa0;
   --series-2: #a97a1c;
-  --series-3: #1c4f8a;
+  --series-3: #0f766e;
   --series-4: #a92a20;
 
   /* Surfaces & details */
-  --chip-bg: #e5ebe2;
-  --chip-bg-hover: #d8e1d3;
-  --row-hover: #f5f8f2;
-  --callout-line: #c8dccd;
-  --upload-line: #9fbfa9;
+  --chip-bg: #e3e9f2;
+  --chip-bg-hover: #d5deeb;
+  --row-hover: #f4f7fc;
+  --callout-line: #c3d5ef;
+  --upload-line: #93b1dc;
   --sheen: rgb(255 255 255 / 0.65);
   --on-gold: #1f1706;
   --gold: #a97a1c;
@@ -73,10 +73,10 @@
   --gold-line: #e6c98a;
 
   /* Named compatibility tokens (QR contract + legacy names) */
-  --navy-900: #0b2a20; /* dark ink for the QR matrix — attendance.js reads this */
-  --navy-800: #0f3a2c;
-  --navy-700: #15563f;
-  --indigo: #15563f;
+  --navy-900: #0b2a66; /* dark ink for the QR matrix — attendance.js reads this */
+  --navy-800: #0f3a7a;
+  --navy-700: #1a4fa0;
+  --indigo: #1a4fa0;
   --indigo-soft: #e4edf8;
   --canvas: var(--ground);
   --surface: var(--paper);
@@ -90,10 +90,10 @@
   --radius-sm: 10px;
   --radius-stamp: 4px;
   --radius-pill: 999px;
-  --shadow-sm: 0 1px 2px rgb(9 32 23 / 0.08);
-  --shadow: 0 1px 2px rgb(9 32 23 / 0.06), 0 8px 20px -10px rgb(9 32 23 / 0.2);
+  --shadow-sm: 0 1px 2px rgb(7 22 55 / 0.08);
+  --shadow: 0 1px 2px rgb(7 22 55 / 0.06), 0 8px 20px -10px rgb(7 22 55 / 0.2);
   --shadow-lg:
-    0 2px 4px rgb(9 32 23 / 0.1), 0 24px 48px -16px rgb(9 32 23 / 0.34);
+    0 2px 4px rgb(7 22 55 / 0.1), 0 24px 48px -16px rgb(7 22 55 / 0.34);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-fast: 150ms;
@@ -121,39 +121,39 @@
   color-scheme: light;
 }
 
-/* Dark theme: portal.js sets <html data-theme="dark">. Green-black book cloth,
-   paper ground, mint-tinted text. Text pairs >= 4.5:1 on --paper and --ground. */
+/* Dark theme: portal.js sets <html data-theme="dark">. Blue-black book cloth,
+   paper ground, ice-blue text. Text pairs >= 4.5:1 on --paper and --ground. */
 :root[data-theme="dark"] {
-  --shell: #0a1f18;
-  --shell-deep: #06140f;
-  --shell-raise: #123528;
-  --on-shell: #f1f6f2;
-  --on-shell-muted: #a9c0b2;
-  --on-shell-accent: #8fd8b8;
+  --shell: #081b3d;
+  --shell-deep: #05122b;
+  --shell-raise: #102a59;
+  --on-shell: #f1f6fd;
+  --on-shell-muted: #a7bcdc;
+  --on-shell-accent: #9cc6ff;
 
-  --ground: #0c1512;
-  --ground-deep: #111d18;
-  --paper: #14231c;
-  --paper-2: #0c1512;
-  --paper-3: #10201a;
-  --ink: #e9f1ec;
-  --ink-2: #cfdcd4;
-  --muted: #9fb3a7;
-  --line: #24382f;
-  --line-strong: #3a5447;
-  --line-hover: #5b7b6a;
-  --placeholder: #8fa599;
+  --ground: #0a101e;
+  --ground-deep: #0e1729;
+  --paper: #121c31;
+  --paper-2: #0a101e;
+  --paper-3: #0e182b;
+  --ink: #e8eefb;
+  --ink-2: #ccd8ee;
+  --muted: #9bacc9;
+  --line: #22314c;
+  --line-strong: #364a6c;
+  --line-hover: #56719c;
+  --placeholder: #8a9dbd;
 
-  --accent: #8fd8b8;
-  --accent-deep: #b2e7cf;
-  --accent-hover: #b2e7cf;
-  --accent-soft: #17322a;
-  --focus: #8fd8b8;
-  --ring: rgb(143 216 184 / 0.22);
-  --select-bg: #1f4a39;
-  --action-bg: #8fd8b8;
-  --action-bg-hover: #a9e6cb;
-  --action-fg: #082019;
+  --accent: #9cc6ff;
+  --accent-deep: #bfd8ff;
+  --accent-hover: #bfd8ff;
+  --accent-soft: #17294a;
+  --focus: #9cc6ff;
+  --ring: rgb(156 198 255 / 0.22);
+  --select-bg: #1e3a68;
+  --action-bg: #9cc6ff;
+  --action-bg-hover: #b3d4ff;
+  --action-fg: #07152e;
 
   --success: #7ad3a5;
   --success-soft: #123326;
@@ -164,26 +164,26 @@
   --info: #8fb9ec;
   --info-soft: #152a44;
 
-  --series-1: #8fd8b8;
+  --series-1: #9cc6ff;
   --series-2: #e8bd63;
-  --series-3: #8fb9ec;
+  --series-3: #74d2c4;
   --series-4: #f49a90;
 
-  --chip-bg: #1d332a;
-  --chip-bg-hover: #254033;
-  --row-hover: #182b22;
-  --callout-line: #2a4a3b;
-  --upload-line: #3d6552;
+  --chip-bg: #1a2a45;
+  --chip-bg-hover: #22365a;
+  --row-hover: #15223a;
+  --callout-line: #29426c;
+  --upload-line: #3b5f96;
   --sheen: rgb(255 255 255 / 0.06);
   --gold: #c99a3a;
   --gold-soft: #e8bd63;
   --gold-tint: #33280f;
   --gold-line: #5a4a24;
 
-  --navy-900: #0b2a20; /* stays dark: QR quiet-zone contrast */
-  --navy-800: #123528;
-  --navy-700: #1b6b50;
-  --indigo: #8fd8b8;
+  --navy-900: #0b2a66; /* stays dark: QR quiet-zone contrast */
+  --navy-800: #102a59;
+  --navy-700: #2a63bd;
+  --indigo: #9cc6ff;
   --indigo-soft: #152a44;
 
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
@@ -757,7 +757,7 @@ img.brand-mark {
   height: 1.05em;
   flex: none;
 }
-/* Primary action on the green shell inverts: paper-white fill, shell-deep ink. */
+/* Primary action on the blue shell inverts: paper-white fill, shell-deep ink. */
 :is(.status-panel, .hero-band, .auth-aside, .site-header) .button.primary,
 :is(.status-panel, .hero-band, .auth-aside, .site-header) .button.navy {
   color: var(--shell-deep);
@@ -769,7 +769,7 @@ img.brand-mark {
   background: #fff;
   border-color: #fff;
 }
-/* Buttons placed on the green shell surfaces */
+/* Buttons placed on the blue shell surfaces */
 :is(.status-panel, .hero-band, .auth-aside, .site-header) .button.secondary {
   color: #fff;
   background: rgb(255 255 255 / 0.14);
@@ -1100,7 +1100,7 @@ a.panel:focus-visible {
   background: var(--paper);
 }
 
-/* ---------- 9. Hero band (flat ledger-green band, double-ruled foot) ---------- */
+/* ---------- 9. Hero band (flat ledger-blue band, double-ruled foot) ---------- */
 .hero-band {
   position: relative;
   isolation: isolate;

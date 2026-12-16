@@ -37,7 +37,7 @@
     if (themeMeta)
       themeMeta.setAttribute(
         "content",
-        theme === "dark" ? "#0c1512" : lightMetaColor,
+        theme === "dark" ? "#0a101e" : lightMetaColor,
       );
     if (themeButton) {
       const dark = theme === "dark";
@@ -182,7 +182,7 @@
     });
   }
 
-  /* ---------- Sidebar: shared mint hover indicator ---------- */
+  /* ---------- Sidebar: shared accent hover indicator ---------- */
   function navIndicator() {
     qsa(".sidebar .nav").forEach((nav) => {
       const links = qsa("a", nav);

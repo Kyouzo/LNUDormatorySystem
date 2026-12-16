@@ -11,7 +11,7 @@ require_staff(false);
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#0d3528">
+  <meta name="theme-color" content="#0b2a66">
   <link rel="icon" type="image/png" href="../../assets/images/lnu-logo.png">
   <title>Attendance scanner | Leyte Normal University Dormitory</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">

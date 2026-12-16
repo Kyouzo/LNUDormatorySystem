@@ -1,6 +1,6 @@
 ---
 name: LNU Dormitory Portal
-description: Dormitory Record Book — a ledger-green, paper-and-ink management portal for the Leyte Normal University Dormitory Office.
+description: Dormitory Record Book — a ledger-blue, paper-and-ink management portal for the Leyte Normal University Dormitory Office.
 colors:
   shell: "#0d3528"
   shell-deep: "#09261c"
@@ -154,15 +154,15 @@ components:
 
 **Creative North Star: "Dormitory Record Book"**
 
-The portal is a working ledger, not a brochure. Its shell is ledger-green book cloth, the ground is green-tinted paper, and every record sits on a white sheet with one crisp rule and no shadow. Structure carries the authority: double-rule ledger headings, squared double-ring stamps for state, tabular figures for IDs and dates, and one tabular mono face where a number must be read digit by digit. Nothing is decorative that could be a record.
+The portal is a working ledger, not a brochure. Its shell is ledger-blue book cloth, the ground is blue-tinted paper, and every record sits on a white sheet with one crisp rule and no shadow. Structure carries the authority: double-rule ledger headings, squared double-ring stamps for state, tabular figures for IDs and dates, and one tabular mono face where a number must be read digit by digit. Nothing is decorative that could be a record.
 
-The register is Operate mode: a workhorse sans at a tight, fixed rem scale, flat surfaces, standard product controls in sentence case, 150–200ms state transitions, and a second neutral layer (the darker green rail) to separate navigation from content. Motion is limited to one quiet hero entrance, hover/press micro-feedback, and the theme cross-fade; there is no scroll choreography, parallax, tilt or card reveal.
+The register is Operate mode: a workhorse sans at a tight, fixed rem scale, flat surfaces, standard product controls in sentence case, 150–200ms state transitions, and a second neutral layer (the darker blue rail) to separate navigation from content. Motion is limited to one quiet hero entrance, hover/press micro-feedback, and the theme cross-fade; there is no scroll choreography, parallax, tilt or card reveal.
 
 The world stays grounded in the subject: a university dormitory office that keeps gate passes, room checks, payment receipts and conduct records. The LNU seal anchors the rail and auth panel, the faint curved facade line art is the only background texture, and the QR gate pass stays a real scan target — dark ink on white paper in both themes.
 
 **Key Characteristics:**
 
-- Ledger-green book-cloth shell, green-tinted paper ground, white ruled panels.
+- Ledger-blue book-cloth shell, blue-tinted paper ground, white ruled panels.
 - Flat: panels carry a single 1px border and no shadow; depth comes from tonal layering only.
 - Squared double-rule ink stamps (`4px` radius) for every state, badge and chip; pills only for small controls.
 - Public Sans for everything; Roboto Mono only for student IDs, codes and timestamps.
@@ -171,13 +171,13 @@ The world stays grounded in the subject: a university dormitory office that keep
 
 ## Colors
 
-A two-ink world — ledger green and record ink on green-tinted paper — with four state inks and an ochre accent reserved for legacy gold roles.
+A two-ink world — ledger blue and record ink on blue-tinted paper — with four state inks and an ochre accent reserved for legacy gold roles.
 
 ### Primary
 
 - **Ledger Green** (`--shell`): sidebar rail, hero and status bands, login aside, and the primary button fill via `--action-bg`. Darker **Book Cloth Deep** (`--shell-deep`) separates rail footer and nested rail blocks.
 - **Record Accent** (`--accent`): links, focus text, active nav ink, stat values and outline button strokes on paper. Hover deepens to `--accent-hover`; `--accent-deep` is the strongest link ink.
-- **Action Green** (`--action-bg` / `--action-fg`): filled primary controls. In dark theme these flip to mint on deep green-black (`#8fd8b8` on `#082019`).
+- **Action Blue** (`--action-bg` / `--action-fg`): filled primary controls. In dark theme these flip to ice blue on deep blue-black (`#9cc6ff` on `#07152e`).
 
 ### Secondary
 
@@ -193,7 +193,7 @@ A two-ink world — ledger green and record ink on green-tinted paper — with f
 - **Record Paper** (`--paper`, `--paper-3`): cards, panels, dialogs, table bodies; `--paper-3` is the quiet inner sheet.
 - **Ink** (`--ink`, `--ink-2`): headings and primary text; body secondary. **Muted Ink** (`--muted`) for notes, meta and table headers; **Placeholder** (`--placeholder`) for empty fields.
 - **Ruled Lines** (`--line`, `--line-strong`, `--line-hover`): card borders, input strokes, hover strokes.
-- **Dark Theme**: the same roles invert around green-black ground (`#0c1512`), deep-paper panels (`#14231c`), mint text and mint accent (`#8fd8b8`). The rail goes darker (`#0a1f18`), not lighter.
+- **Dark Theme**: the same roles invert around blue-black ground (`#0a101e`), deep-paper panels (`#121c31`), ice-blue text and accent (`#9cc6ff`). The rail goes darker (`#081b3d`), not lighter.
 
 ### Named Rules
 
@@ -226,13 +226,13 @@ A two-ink world — ledger green and record ink on green-tinted paper — with f
 
 ## Layout
 
-An app shell pairs a fixed `264px` ledger-green rail (brand seal + workspace name, nav list, footer account block) with a fluid main column. The rail docks left on desktop and collapses to a horizontal top bar below `760px`. Content lives in a single column of `panel` sheets, `summary-grid` stat/action rows (up to three columns, two for the four-stat dashboard row, one below `960px` where the rail is still docked), and `data-table` grids that scroll horizontally inside their own container.
+An app shell pairs a fixed `264px` ledger-blue rail (brand seal + workspace name, nav list, footer account block) with a fluid main column. The rail docks left on desktop and collapses to a horizontal top bar below `760px`. Content lives in a single column of `panel` sheets, `summary-grid` stat/action rows (up to three columns, two for the four-stat dashboard row, one below `960px` where the rail is still docked), and `data-table` grids that scroll horizontally inside their own container.
 
-Page rhythm is `1rem`–`1.5rem` between sheets with `1.25rem 1.35rem` inner padding. Auth pages use a two-column layout: flat green aside with the seal and motto on the left, white form sheet on the right; single column below `760px`. Registration forms use a two-column field grid (`1fr` below `760px`). Breakpoints: `1240px` (four-stat row to two columns), `1080px` (dashboard split to one column), `960px` (three-up summary grids to one column), `760px` (rail collapses, grids stack), `440px` (payment record stacks). Main content clears the fixed theme toggle with bottom padding on phones.
+Page rhythm is `1rem`–`1.5rem` between sheets with `1.25rem 1.35rem` inner padding. Auth pages use a two-column layout: flat blue aside with the seal and motto on the left, white form sheet on the right; single column below `760px`. Registration forms use a two-column field grid (`1fr` below `760px`). Breakpoints: `1240px` (four-stat row to two columns), `1080px` (dashboard split to one column), `960px` (three-up summary grids to one column), `760px` (rail collapses, grids stack), `440px` (payment record stacks). Main content clears the fixed theme toggle with bottom padding on phones.
 
 ## Elevation & Depth
 
-Flat by default. Panels, cards, callouts and tables are outlined with a single `1px` border (`--line`) and carry **no box-shadow** at rest or on hover. Depth is tonal: green shell against paper ground, white paper against tinted ground, `--ground-deep` table headers and inset sheets. Shadows exist only for floating layers — the fixed theme toggle, dropdown/popover panels, dialogs and toasts — where the shadow vocabulary below is allowed.
+Flat by default. Panels, cards, callouts and tables are outlined with a single `1px` border (`--line`) and carry **no box-shadow** at rest or on hover. Depth is tonal: blue shell against paper ground, white paper against tinted ground, `--ground-deep` table headers and inset sheets. Shadows exist only for floating layers — the fixed theme toggle, dropdown/popover panels, dialogs and toasts — where the shadow vocabulary below is allowed.
 
 ### Shadow Vocabulary
 
@@ -255,15 +255,15 @@ Borders are always `1px` and hairline; the only heavier strokes are the `3px dou
 ### Buttons
 
 - **Shape:** `10px` radius, `44px` min-height, `0.6rem 1.1rem` padding, sentence case, `600` weight, inline icons at `1.05em`.
-- **Primary:** ledger green fill (`--action-bg`) with white text; dark theme mint fill with deep ink text. Hover darkens to `--action-bg-hover`; press scales to `0.98`. On the green shell surfaces (hero band, status panel, auth aside) the primary inverts to paper-white fill with `--shell-deep` ink so the single main action reads above secondary and ghost buttons.
-- **Secondary:** `--chip-bg` fill with a `--line` border and ink text. On green shell surfaces it flips to translucent white on translucent white border.
+- **Primary:** ledger blue fill (`--action-bg`) with white text; dark theme ice-blue fill with deep ink text. Hover darkens to `--action-bg-hover`; press scales to `0.98`. On the blue shell surfaces (hero band, status panel, auth aside) the primary inverts to paper-white fill with `--shell-deep` ink so the single main action reads above secondary and ghost buttons.
+- **Secondary:** `--chip-bg` fill with a `--line` border and ink text. On blue shell surfaces it flips to translucent white on translucent white border.
 - **Ghost:** transparent fill, `--line-strong` stroke, ink text. **Outline:** transparent fill, `--accent` stroke and text. **Gold:** ochre tint fill with ochre line stroke — the soft legacy accent. **Danger:** brick fill with white text.
 - **Small:** `36px` min-height, `0.4rem 0.8rem` padding, `0.8125rem` text. Busy buttons show `aria-busy="true"` at 0.72 opacity and ignore pointer events.
 
 ### Chips & Badges
 
 - **Style:** squared double-ring ink stamp — `4px` radius, `1px` border in `color-mix` of the state ink, inset `0 0 0 2px` ring, pale `--stamp-bg` tint, `0.75rem` `600` text with a small status dot where used.
-- **State:** `.badge-success/-warning/-danger/-info/-gold/-navy/-outline` map to the state inks; `.status-chip` is the same stamp in white ink on the green panel. Filter pills on violations are small rounded controls, not stamps.
+- **State:** `.badge-success/-warning/-danger/-info/-gold/-navy/-outline` map to the state inks; `.status-chip` is the same stamp in white ink on the blue panel. Filter pills on violations are small rounded controls, not stamps.
 
 ### Cards / Containers
 
@@ -281,17 +281,17 @@ Borders are always `1px` and hairline; the only heavier strokes are the `3px dou
 
 ### Navigation
 
-- **Style:** the rail is flat `--shell` with a `1px` `--shell-deep` right edge. Links are `0.9375rem`, `--on-shell-muted`, with inline SVG icons; the active link gets a raised pill-free `--shell-raise` fill and a mint left tick driven by a sliding `.nav-indicator`. Admin "Manage" groups expand inline. Below `760px` the rail becomes a top bar with a horizontally scrolling link row and the sign-out button pinned top-right. Sidebar footer carries the workspace label and copyright in `--on-shell-muted`.
+- **Style:** the rail is flat `--shell` with a `1px` `--shell-deep` right edge. Links are `0.9375rem`, `--on-shell-muted`, with inline SVG icons; the active link gets a raised pill-free `--shell-raise` fill and an ice-blue left tick driven by a sliding `.nav-indicator`. Admin "Manage" groups expand inline. Below `760px` the rail becomes a top bar with a horizontally scrolling link row and the sign-out button pinned top-right. Sidebar footer carries the workspace label and copyright in `--on-shell-muted`.
 
 ### Signature Components
 
-**Status panel & hero band:** flat ledger-green sheets with white headings, mint date line, muted green body text and a `3px double` foot rule — the portal's record-book cover on every page.
+**Status panel & hero band:** flat ledger-blue sheets with white headings, ice-blue date line, muted blue body text and a `3px double` foot rule — the portal's record-book cover on every page.
 
 **State stamp (`.badge`, `.status-chip`):** squared double-rule ink mark for room check state, attendance IN/OUT, registration status, NEW markers and violations.
 
 **Data table:** white sheet with a `14px` radius, header row on `--ground-deep` closed by a `3px double` rule, tabular numerals, right-aligned number columns and row hover on `--row-hover`; wrapper scrolls horizontally on narrow screens.
 
-**QR gate pass:** white card with a dark green QR matrix drawn from `--navy-900` (`#0b2a20`), corner brackets, room stamp above and instructions alongside; full-size pass opens in a dialog.
+**QR gate pass:** white card with a dark blue QR matrix drawn from `--navy-900` (`#0b2a66`), corner brackets, room stamp above and instructions alongside; full-size pass opens in a dialog.
 
 ## Do's and Don'ts
 
