@@ -24,17 +24,23 @@
 }
 .field input[type="file"]::file-selector-button {
   margin-right: 0.75rem;
-  padding: 0.45rem 0.95rem;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-pill);
-  background: var(--paper-2);
-  color: var(--accent-deep);
+  padding: 0.4rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
   font: inherit;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
   cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+.field input[type="file"]::file-selector-button:hover {
+  border-color: var(--accent);
 }
 .slip-preview {
   display: grid;
@@ -44,7 +50,7 @@
   padding: 0.6rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: var(--paper-2);
+  background: var(--paper-3);
   font-weight: 400;
 }
 .slip-preview img,
@@ -61,8 +67,8 @@
   place-items: center;
   color: var(--danger);
   font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 .slip-meta {
   min-width: 0;
@@ -90,18 +96,15 @@
   align-items: center;
   padding: 1.1rem 1.2rem;
   border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius);
   background: var(--paper);
   color: var(--ink);
-  box-shadow: var(--shadow-sm);
   transition:
     border-color var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-fast) var(--ease-out),
     translate var(--dur-fast) var(--ease-out);
 }
 .choice-card:hover {
   border-color: var(--accent);
-  box-shadow: var(--shadow);
   translate: 0 -1px;
 }
 .choice-card:active {
@@ -112,8 +115,8 @@
   place-items: center;
   width: 3rem;
   height: 3rem;
-  border-radius: 50%;
-  background: var(--indigo-soft);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
   color: var(--accent);
 }
 .choice-icon svg {

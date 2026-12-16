@@ -3,9 +3,9 @@
    - Works with zero dependencies. GSAP 3.12 (+ScrollTrigger) and Lenis 1.1
      are optional enhancements loaded from CDN (see assets/DESIGN.md).
    - Load this file in <head> WITHOUT defer (after the deferred CDN scripts)
-     so entrance animations start from a hidden state with no flash.
-     Loaded at the end of <body> it still works; entrances are then skipped.
-   - prefers-reduced-motion: no Lenis, no entrances, no canvas, no magnet.
+     so the single hero entrance starts from a hidden state with no flash.
+     Loaded at the end of <body> it still works; the entrance is then skipped.
+   - prefers-reduced-motion: no Lenis, no entrance, no count-up.
    ========================================================================== */
 (function () {
   "use strict";
@@ -16,7 +16,6 @@
   const mq = (q) =>
     window.matchMedia ? window.matchMedia(q) : { matches: false };
   const reduced = mq("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = mq("(hover: hover) and (pointer: fine)").matches;
   const loadedInHead = !doc.body;
 
   /* ---------- Theme (runs before first paint: this file is loaded in <head>) ---------- */
@@ -38,7 +37,7 @@
     if (themeMeta)
       themeMeta.setAttribute(
         "content",
-        theme === "dark" ? "#121212" : lightMetaColor,
+        theme === "dark" ? "#0c1512" : lightMetaColor,
       );
     if (themeButton) {
       const dark = theme === "dark";
@@ -87,8 +86,7 @@
   // Hide reveal targets before first paint; portal.css has a 2.5s failsafe.
   if (loadedInHead && !reduced) root.classList.add("motion");
 
-  const REVEAL_SEL =
-    "[data-reveal], .content-stack > .panel, .summary-grid > .panel, .violation-grid > .panel, .card-grid > .feature-card";
+  // One authored moment per page: the hero block's children rise in.
   const EASE = "expo.out"; // closest GSAP core ease to cubic-bezier(.16,1,.3,1)
 
   const qsa = (sel, ctx) =>
@@ -184,7 +182,7 @@
     });
   }
 
-  /* ---------- Sidebar: shared gold hover indicator ---------- */
+  /* ---------- Sidebar: shared mint hover indicator ---------- */
   function navIndicator() {
     qsa(".sidebar .nav").forEach((nav) => {
       const links = qsa("a", nav);
@@ -224,138 +222,6 @@
         passive: true,
       });
     });
-  }
-
-  /* ---------- Hero background: drifting diagonal light rails (canvas) ---------- */
-  function heroLines(host) {
-    if (host.querySelector(":scope > .hero-lines")) return;
-    const canvas = doc.createElement("canvas");
-    canvas.className = "hero-lines";
-    canvas.setAttribute("aria-hidden", "true");
-    const ctx = canvas.getContext && canvas.getContext("2d");
-    if (!ctx) return;
-    host.insertBefore(canvas, host.firstChild);
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const RAIL = 56 * Math.SQRT2; // rails x + y = c, 56px apart
-    let w = 0,
-      h = 0,
-      streaks = [],
-      raf = 0,
-      last = 0,
-      visible = true;
-
-    const spawn = (s, fresh) => {
-      const rails = Math.floor((w + h) / RAIL);
-      s.c = (1 + Math.floor(Math.random() * Math.max(rails, 1))) * RAIL;
-      s.len = 70 + Math.random() * 170;
-      s.speed = 28 + Math.random() * 46; // px per second along x
-      s.alpha = 0.16 + Math.random() * 0.3;
-      s.gold = Math.random() < 0.35;
-      const xStart = Math.max(0, s.c - h);
-      const xEnd = Math.min(w, s.c);
-      s.x = fresh
-        ? xStart + Math.random() * (xEnd - xStart + s.len)
-        : xStart - Math.random() * 240;
-      return s;
-    };
-    const resize = () => {
-      const r = host.getBoundingClientRect();
-      w = r.width;
-      h = r.height;
-      canvas.width = Math.max(1, Math.round(w * dpr));
-      canvas.height = Math.max(1, Math.round(h * dpr));
-      const count = Math.max(6, Math.min(18, Math.round((w + h) / 110)));
-      streaks = [];
-      for (let i = 0; i < count; i++) streaks.push(spawn({}, true));
-      draw();
-    };
-    const draw = () => {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-      ctx.lineWidth = 1.2;
-      ctx.lineCap = "round";
-      for (let i = 0; i < streaks.length; i++) {
-        const s = streaks[i];
-        const x0 = s.x - s.len;
-        const rgb = s.gold ? "229,185,60" : "255,255,255";
-        const g = ctx.createLinearGradient(x0, s.c - x0, s.x, s.c - s.x);
-        g.addColorStop(0, "rgba(" + rgb + ",0)");
-        g.addColorStop(1, "rgba(" + rgb + "," + s.alpha + ")");
-        ctx.strokeStyle = g;
-        ctx.beginPath();
-        ctx.moveTo(x0, s.c - x0);
-        ctx.lineTo(s.x, s.c - s.x);
-        ctx.stroke();
-      }
-    };
-    const tick = (now) => {
-      const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
-      last = now;
-      for (let i = 0; i < streaks.length; i++) {
-        const s = streaks[i];
-        s.x += s.speed * dt;
-        if (s.x - s.len > Math.min(w, s.c)) spawn(s, false);
-      }
-      draw();
-      raf = requestAnimationFrame(tick);
-    };
-    const play = () => {
-      if (!raf && visible && !doc.hidden) {
-        last = 0;
-        raf = requestAnimationFrame(tick);
-      }
-    };
-    const pause = () => {
-      if (raf) cancelAnimationFrame(raf);
-      raf = 0;
-    };
-
-    resize();
-    if ("ResizeObserver" in window) new ResizeObserver(resize).observe(host);
-    else window.addEventListener("resize", resize, { passive: true });
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => {
-        visible = entries[0].isIntersecting;
-        visible ? play() : pause();
-      }).observe(host);
-    }
-    doc.addEventListener("visibilitychange", () =>
-      doc.hidden ? pause() : play(),
-    );
-    play();
-  }
-
-  /* ---------- Split text into words (keeps the accessible name) ---------- */
-  function splitWords(el) {
-    const label = el.textContent.replace(/\s+/g, " ").trim();
-    const words = [];
-    const walk = (node) => {
-      Array.prototype.slice.call(node.childNodes).forEach((child) => {
-        if (child.nodeType === 3) {
-          const frag = doc.createDocumentFragment();
-          child.textContent.split(/(\s+)/).forEach((part) => {
-            if (!part) return;
-            if (/^\s+$/.test(part)) {
-              frag.appendChild(doc.createTextNode(part));
-              return;
-            }
-            const span = doc.createElement("span");
-            span.className = "split-word";
-            span.setAttribute("aria-hidden", "true");
-            span.textContent = part;
-            words.push(span);
-            frag.appendChild(span);
-          });
-          child.parentNode.replaceChild(frag, child);
-        } else if (child.nodeType === 1 && child.tagName !== "BR") {
-          walk(child);
-        }
-      });
-    };
-    walk(el);
-    el.setAttribute("aria-label", label);
-    return words;
   }
 
   /* ---------- Count-up ---------- */
@@ -403,54 +269,6 @@
     else run();
   }
 
-  /* ---------- Magnetic buttons (fine pointers) ---------- */
-  function magnetic(gsap) {
-    const movers = new WeakMap();
-    let active = null;
-    const get = (btn) => {
-      let m = movers.get(btn);
-      if (!m) {
-        m = {
-          x: gsap.quickTo(btn, "x", { duration: 0.3, ease: "power3.out" }),
-          y: gsap.quickTo(btn, "y", { duration: 0.3, ease: "power3.out" }),
-        };
-        movers.set(btn, m);
-      }
-      return m;
-    };
-    const release = () => {
-      if (active) {
-        const m = get(active);
-        m.x(0);
-        m.y(0);
-        active = null;
-      }
-    };
-    doc.addEventListener(
-      "pointermove",
-      (e) => {
-        if (e.pointerType !== "mouse") return;
-        const btn =
-          e.target.closest &&
-          e.target.closest(
-            ".button:not(.full):not([data-no-magnet]):not(:disabled)",
-          );
-        if (btn !== active) release();
-        if (!btn) return;
-        active = btn;
-        const r = btn.getBoundingClientRect();
-        const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
-        const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
-        const m = get(btn);
-        m.x(Math.max(-1, Math.min(1, dx)) * 4);
-        m.y(Math.max(-1, Math.min(1, dy)) * 3);
-      },
-      { passive: true },
-    );
-    doc.addEventListener("pointerleave", release);
-    window.addEventListener("blur", release);
-  }
-
   /* ---------- Lenis smooth scroll ---------- */
   function smoothScroll(gsap) {
     if (!window.Lenis) return;
@@ -481,95 +299,26 @@
     }
   }
 
-  /* ---------- Entrances ---------- */
-  // Shrinking gaps: 0, 60, 110, 150, 180, 200, 210ms... total stays under ~250ms.
-  const staggerDelay = (i) => {
-    let d = 0;
-    for (let k = 1; k <= i; k++) d += Math.max(0.01, 0.07 - k * 0.01);
-    return Math.min(d, 0.24);
-  };
-
+  /* ---------- Entrance: one authored moment per page (hero children) ---------- */
   function entrances(gsap) {
-    const ST = window.ScrollTrigger;
-    const heroes = qsa("[data-hero]");
-    const inHero = (el) => heroes.some((h) => h !== el && h.contains(el));
-    const targets = qsa(REVEAL_SEL).filter(
-      (el) => !inHero(el) && !el.closest(".modal, dialog"),
-    );
-
-    // Hero timelines (the one authored moment: up to ~0.9s).
-    heroes.forEach((hero) => {
-      const kids = Array.prototype.slice
-        .call(hero.children)
-        .filter((k) => !k.classList.contains("hero-lines"));
-      const heading =
-        hero.querySelector("[data-split]") ||
-        kids.find((k) => /^H[12]$/.test(k.tagName));
+    qsa("[data-hero]").forEach((hero) => {
+      const kids = Array.prototype.slice.call(hero.children);
+      if (!kids.length) return;
       const tl = gsap.timeline({ defaults: { ease: EASE } });
-      let afterHeading = 0;
-      kids.forEach((kid) => {
-        const holdsHeading =
-          heading && (kid === heading || kid.contains(heading));
-        if (holdsHeading) {
-          const words = splitWords(heading);
-          if (kid !== heading) {
-            qsa(":scope > *", kid).forEach((sib) => {
-              if (sib === heading || sib.contains(heading)) return;
-              gsap.set(sib, { opacity: 0, y: 8 });
-              tl.to(
-                sib,
-                { opacity: 1, y: 0, duration: 0.5 },
-                0.1 + 0.06 * afterHeading++,
-              );
-            });
-          }
-          gsap.set(kid, { opacity: 1 });
-          gsap.set(words, { opacity: 0, y: "0.45em" });
-          tl.to(
-            words,
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.6,
-              stagger: Math.min(0.045, 0.3 / Math.max(words.length, 1)),
-            },
-            0,
-          );
-        } else if (
-          afterHeading === 0 &&
-          heading &&
-          kid.compareDocumentPosition(heading) &
-            Node.DOCUMENT_POSITION_FOLLOWING
-        ) {
-          // Decoration before the heading (brand, eyebrow): fade in place with the lead.
-          gsap.set(kid, { opacity: 0 });
-          tl.to(kid, { opacity: 1, duration: 0.4 }, 0);
-        } else {
-          const step = afterHeading++;
-          gsap.set(kid, { opacity: 0, y: Math.max(4, 10 - step * 2) });
-          tl.to(
-            kid,
-            { opacity: 1, y: 0, duration: 0.5, clearProps: "transform" },
-            0.1 + 0.06 * step,
-          );
-        }
+      kids.forEach((kid, i) => {
+        gsap.set(kid, { opacity: 0, y: 8 });
+        tl.to(
+          kid,
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.45,
+            clearProps: "opacity,transform",
+          },
+          i * 0.05,
+        );
       });
     });
-
-    gsap.set(targets, { opacity: 0, y: 12 });
-    const reveal = (batch) =>
-      gsap.to(batch, {
-        opacity: 1,
-        y: 0,
-        duration: 0.32,
-        ease: EASE,
-        overwrite: true,
-        stagger: (i) => staggerDelay(i),
-        clearProps: "opacity,transform",
-      });
-    if (ST && targets.length)
-      ST.batch(targets, { start: "top 94%", once: true, onEnter: reveal });
-    else if (targets.length) reveal(targets);
   }
 
   /* ---------- Init ---------- */
@@ -582,8 +331,6 @@
     themeToggle();
     wireDialogs();
     navIndicator();
-    if (!reduced)
-      qsa(".hero-band, .auth-aside, [data-hero-lines]").forEach(heroLines);
 
     const gsap = window.gsap;
     const ownsEntrance = root.classList.contains("motion");
@@ -596,7 +343,6 @@
     }
     if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
     smoothScroll(gsap);
-    if (finePointer) magnetic(gsap);
 
     try {
       if (ownsEntrance && !late) {
@@ -604,9 +350,7 @@
         qsa("[data-count]").forEach((el) => countUp(gsap, el));
       }
     } catch (err) {
-      gsap.set(qsa(REVEAL_SEL + ", [data-hero] > *, .split-word"), {
-        clearProps: "opacity,transform",
-      });
+      gsap.set(qsa("[data-hero] > *"), { clearProps: "opacity,transform" });
     }
     revealAll();
     if (window.ScrollTrigger)

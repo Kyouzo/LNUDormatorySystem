@@ -1,23 +1,25 @@
 /* ==========================================================================
    Sign-in / registration shell (page-scoped; used by login.html and
    registration/register.html). Builds on assets/css/portal.css tokens.
+   World: Dormitory Record Book — green book-cloth aside, white record card,
+   the faint LNU facade line art sits on the paper ground behind the card.
    ========================================================================== */
 .login-page {
-  --login-radius: 28px;
+  --login-radius: var(--radius);
   min-height: 100dvh;
   margin: 0;
   display: grid;
   place-items: center;
   padding: clamp(1rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem);
-  background-color: var(--paper-2);
+  background-color: var(--ground);
   background-image:
-    linear-gradient(180deg, rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.15)),
+    linear-gradient(180deg, rgb(241 244 236 / 0.55), rgb(241 244 236 / 0.82)),
     url("../assets/images/loginbg_light-Dow2JmjG.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
-/* Dark: same line art, inverted and faint on near-black (fixed layer, so no attachment jank). */
+/* Dark: same line art, inverted and faint on green-black (fixed layer, no attachment jank). */
 :root[data-theme="dark"] .login-page {
   position: relative;
   isolation: isolate;
@@ -31,7 +33,7 @@
   background: url("../assets/images/loginbg_light-Dow2JmjG.png") center / cover
     no-repeat;
   filter: invert(1) brightness(4);
-  opacity: 0.16;
+  opacity: 0.14;
   pointer-events: none;
 }
 /* Fixed backgrounds jank on touch browsers; only pin them on larger screens. */
@@ -57,17 +59,14 @@
   min-height: 500px;
   overflow: hidden;
   background: var(--paper);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: var(--login-radius);
-  box-shadow:
-    0 2px 6px rgb(0 0 60 / 0.05),
-    0 30px 70px -24px rgb(0 0 80 / 0.28);
 }
 .is-wide .login-card {
   grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
 }
 
-/* ---------- Left: gradient panel ---------- */
+/* ---------- Left: ledger-green register board ---------- */
 .login-aside {
   position: relative;
   isolation: isolate;
@@ -77,69 +76,48 @@
   justify-content: space-between;
   gap: 2rem;
   padding: clamp(1.75rem, 4vw, 2.6rem);
-  color: var(--on-navy);
-  /* Vivid navy -> blue diagonal from design tokens only; the radial lift keeps the
-     bottom-right corner bright without a hard-coded colour. */
-  background:
-    radial-gradient(
-      90% 80% at 100% 100%,
-      color-mix(in srgb, var(--indigo) 85%, #fff 15%) 0%,
-      transparent 60%
-    ),
-    linear-gradient(
-      135deg,
-      var(--navy-800) 0%,
-      var(--navy-700) 40%,
-      var(--indigo) 100%
-    );
+  color: var(--on-shell);
+  background: var(--shell);
+  border-bottom: 3px double rgb(255 255 255 / 0.28);
 }
-.login-aside::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background-image: var(--pattern-lines);
-}
-.login-aside::after {
-  content: "";
-  position: absolute;
-  z-index: -2;
-  right: -22%;
-  bottom: -18%;
-  width: 82%;
-  aspect-ratio: 1;
-  background: url("../assets/images/lnu-logo.png") center / contain no-repeat;
-  opacity: 0.08;
-  filter: grayscale(1) brightness(2.4);
-  pointer-events: none;
-}
-.login-aside > *:not(.hero-lines) {
+.login-aside > * {
   position: relative;
   z-index: 1;
 }
-.login-aside .eyebrow {
-  margin: 0;
-  color: var(--gold-soft);
+/* Content block centres in the tall green board so the aside never reads hollow. */
+.login-aside > div {
+  margin-block: auto;
+}
+.login-aside-seal {
+  display: block;
+  width: 60px;
+  height: 60px;
+  margin: 0 0 1.1rem;
+  padding: 3px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid rgb(255 255 255 / 0.55);
 }
 .login-aside-title {
   margin: 0;
   max-width: 14ch;
   color: #fff;
-  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-size: var(--text-4xl);
   font-weight: 700;
   line-height: 1.08;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
 }
 .login-aside-copy {
-  margin: 0.75rem 0 0;
+  margin: 0.85rem 0 0;
   max-width: 34ch;
-  color: var(--on-navy-muted);
+  color: var(--on-shell-muted);
   font-size: 0.98rem;
 }
 .login-aside .tagline {
-  color: var(--gold-soft);
-  font-size: 0.68rem;
-  letter-spacing: 0.28em;
+  color: var(--on-shell-muted);
+  font-size: var(--text-xs);
+  font-weight: 500;
 }
 
 /* Register: "what happens next" steps */
@@ -157,7 +135,7 @@
   grid-template-columns: 2rem 1fr;
   gap: 0.75rem;
   align-items: start;
-  color: var(--on-navy-muted);
+  color: var(--on-shell-muted);
   font-size: 0.93rem;
 }
 .login-steps li::before {
@@ -166,10 +144,11 @@
   place-items: center;
   width: 2rem;
   height: 2rem;
-  border-radius: 50%;
-  border: 1px solid rgb(229 185 60 / 0.6);
-  color: var(--gold-soft);
-  font-weight: 700;
+  border-radius: var(--radius-stamp);
+  border: 1px solid rgb(143 216 184 / 0.55);
+  color: var(--on-shell-accent);
+  font-family: var(--font-mono);
+  font-weight: 500;
   font-size: 0.85rem;
 }
 .login-steps strong {
@@ -197,16 +176,14 @@
   padding: 3px;
   border-radius: 50%;
   background: #fff;
-  box-shadow:
-    0 0 0 2px rgb(229 185 60 / 0.6),
-    0 8px 20px -10px rgb(0 0 80 / 0.4);
+  border: 1px solid var(--line-strong);
 }
 .login-head h1 {
   margin: 1rem 0 0;
-  font-size: clamp(1.75rem, 3vw, 2.15rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
 }
 .login-head p {
   margin: 0.45rem 0 0;
@@ -223,11 +200,8 @@
   margin-top: 1.5rem;
 }
 .login-form .button[aria-busy="true"] {
-  opacity: 1;
+  opacity: 0.72;
   cursor: progress;
-}
-.login-form .button.outline {
-  border-width: 1.5px;
 }
 
 /* Field with an inline "Show" button */
@@ -244,21 +218,21 @@
   right: 0.4rem;
   translate: 0 -50%;
   min-height: 36px;
-  padding: 0 0.8rem;
+  padding: 0 0.7rem;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: 8px;
   background: transparent;
   color: var(--accent);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
   transition:
     background-color var(--dur-fast) var(--ease-out),
     scale var(--dur-fast) var(--ease-out);
 }
 .affix-button:hover {
-  background: var(--indigo-soft);
+  background: var(--accent-soft);
 }
 .affix-button:active {
   scale: 0.96;
@@ -287,7 +261,7 @@
 }
 .field input[aria-invalid="true"]:focus,
 .field select[aria-invalid="true"]:focus {
-  box-shadow: 0 0 0 4px rgb(180 35 24 / 0.14);
+  box-shadow: 0 0 0 3px var(--danger-soft);
 }
 
 /* Form-level alert (aria-live region) */
@@ -297,6 +271,7 @@
   align-items: flex-start;
   margin: 0 0 1.1rem;
   padding: 0.8rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--danger) 24%, transparent);
   border-radius: var(--radius-sm);
   background: var(--danger-soft);
   color: var(--danger);
@@ -307,8 +282,9 @@
   display: none;
 }
 .form-alert.is-info {
-  background: var(--indigo-soft);
-  color: var(--accent-deep);
+  background: var(--info-soft);
+  border-color: color-mix(in srgb, var(--info) 24%, transparent);
+  color: var(--info);
 }
 .form-alert a {
   color: inherit;
@@ -327,9 +303,8 @@
   color: var(--accent);
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: var(--gold);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 .login-alt a:hover {
   color: var(--accent-hover);
@@ -359,7 +334,8 @@
   height: 3.5rem;
   display: grid;
   place-items: center;
-  border-radius: 50%;
+  border-radius: var(--radius-stamp);
+  border: 1px solid color-mix(in srgb, var(--success) 40%, transparent);
   background: var(--success-soft);
   color: var(--success);
 }
@@ -369,7 +345,7 @@
 }
 .login-success h2 {
   margin: 0.4rem 0 0;
-  font-size: 1.5rem;
+  font-size: var(--text-2xl);
 }
 .login-success p {
   margin: 0;
@@ -386,34 +362,38 @@
   .is-wide .login-card {
     grid-template-columns: 1fr;
     min-height: 0;
-    border-radius: 22px;
+    border-radius: var(--radius);
   }
   .login-aside {
     min-height: 112px;
     padding: 1.25rem 1.4rem;
     gap: 0.5rem;
-    justify-content: flex-end;
+    justify-content: center;
   }
-  .login-aside::after {
-    width: 46%;
-    right: -8%;
-    bottom: -40%;
+  .login-aside > div {
+    margin-block: 0;
+  }
+  .login-aside-seal {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 0.65rem;
   }
   .login-aside-title {
-    font-size: 1.35rem;
+    font-size: var(--text-2xl);
     max-width: none;
   }
   .login-aside-copy,
-  .login-steps,
-  .login-aside .eyebrow {
+  .login-steps {
     display: none;
   }
   .login-aside .tagline {
-    font-size: 0.6rem;
-    letter-spacing: 0.2em;
+    font-size: var(--text-xs);
   }
   .login-main {
     padding: 1.6rem 1.25rem 1.9rem;
+  }
+  .login-head h1 {
+    font-size: var(--text-2xl);
   }
   .login-logo {
     width: 64px;

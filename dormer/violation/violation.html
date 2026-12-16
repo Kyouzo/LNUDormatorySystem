@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software">
   <head>
     <meta charset="UTF-8" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#00006e" />
+    <meta name="theme-color" content="#0d3528" />
     <link rel="icon" type="image/png" href="../../assets/images/lnu-logo.png" />
     <title>Violations | Leyte Normal University Dormitory</title>
     <meta
@@ -17,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="../../assets/css/portal.css" />
     <link rel="stylesheet" href="../attendance/student-kit.css" />
@@ -112,7 +114,6 @@
             data-lenis-prevent
           >
             <div class="bell-head">
-              <span class="eyebrow">Notifications</span>
               <h2>Latest announcements</h2>
             </div>
             <ul class="bell-list" aria-live="polite"></ul>
@@ -126,7 +127,6 @@
           data-hero
           aria-labelledby="page-title"
         >
-          <span class="eyebrow">Conduct record</span>
           <h1 id="page-title">Your standing in the dormitory</h1>
           <p>
             Every entry the Dormitory Office has logged on your account:
@@ -164,7 +164,6 @@
           </section>
 
           <section class="panel latest-note" aria-labelledby="latest-title">
-            <span class="eyebrow">Latest entry</span>
             <h2 id="latest-title">What was last recorded</h2>
             <p id="offenses"><span class="skeleton skeleton-text"></span></p>
           </section>
@@ -172,7 +171,6 @@
           <section class="panel" aria-labelledby="records-title">
             <div class="panel-head">
               <div>
-                <span class="eyebrow">Full record</span>
                 <h2 id="records-title">Logged entries</h2>
                 <p>
                   Newest first. Each row is one entry made by dormitory staff.
@@ -210,8 +208,7 @@
             </div>
           </section>
 
-          <section class="callout" aria-labelledby="appeal-title" data-reveal>
-            <span class="eyebrow">Think an entry is wrong?</span>
+          <section class="callout" aria-labelledby="appeal-title">
             <h3 id="appeal-title">Talk to the Dormitory Office</h3>
             <p>
               Bring your student ID and any proof, such as a signed pass slip or

@@ -23,6 +23,7 @@
 .page-alert {
   margin: 0 0 1.25rem;
   padding: 0.85rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--danger) 24%, transparent);
   border-radius: var(--radius-sm);
   background: var(--danger-soft);
   color: var(--danger);
@@ -120,7 +121,9 @@
   margin: 0;
 }
 .scan-modes .button[aria-pressed="true"] {
-  box-shadow: 0 0 0 3px var(--gold-soft);
+  background: var(--action-bg);
+  border-color: var(--action-bg);
+  color: var(--action-fg);
 }
 .scanner-pair {
   display: grid;
@@ -140,7 +143,7 @@
   place-items: center;
   overflow: hidden;
   border-radius: var(--radius-sm);
-  background: var(--paper-2);
+  background: var(--paper-3);
   border: 1px dashed var(--line-strong);
 }
 .reader-box.is-live {
@@ -193,19 +196,19 @@
   right: 0.4rem;
   translate: 0 -50%;
   min-height: 36px;
-  padding: 0 0.8rem;
+  padding: 0 0.7rem;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: 8px;
   background: transparent;
   color: var(--accent);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
   cursor: pointer;
 }
 .affix-button:hover {
-  background: var(--indigo-soft);
+  background: var(--accent-soft);
 }
 .field .field-error:empty {
   display: none;
@@ -216,6 +219,7 @@
 .form-alert {
   margin: 0 0 1rem;
   padding: 0.8rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--danger) 24%, transparent);
   border-radius: var(--radius-sm);
   background: var(--danger-soft);
   color: var(--danger);
@@ -223,6 +227,7 @@
 }
 .form-alert.is-ok {
   background: var(--success-soft);
+  border-color: color-mix(in srgb, var(--success) 24%, transparent);
   color: var(--success);
 }
 .form-alert:empty {

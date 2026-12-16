@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T00:00:00.000Z",
+  "title": "Design System: LNU Dormitory Portal",
+  "extensions": {
+    "colorMeta": {
+      "shell": { "role": "primary", "displayName": "Ledger Green", "canonical": "#0d3528", "tonalRamp": ["#06170f", "#09261c", "#0d3528", "#134635", "#1f5c47", "#3a8269", "#7fb79f", "#d6ebe0"] },
+      "accent": { "role": "primary", "displayName": "Record Accent", "canonical": "#15563f", "tonalRamp": ["#082219", "#0c3527", "#114833", "#15563f", "#237759", "#3f9a7a", "#85c4ac", "#d9eee5"] },
+      "ochre": { "role": "secondary", "displayName": "Ochre Stamp", "canonical": "#a97a1c", "tonalRamp": ["#2a1d05", "#4a330b", "#734f12", "#a97a1c", "#c99a3a", "#e0b863", "#f0d79f", "#faf1da"] },
+      "ground": { "role": "neutral", "displayName": "Paper Ground", "canonical": "#f1f4ec", "tonalRamp": ["#1b231e", "#34423a", "#5b6e63", "#8ba093", "#bccbc0", "#d8e1d6", "#e7ece1", "#f1f4ec"] },
+      "ink": { "role": "neutral", "displayName": "Record Ink", "canonical": "#14231c", "tonalRamp": ["#0a1310", "#14231c", "#2f4038", "#4b5e54", "#667a6f", "#93a69a", "#c3d0c7", "#e9f1ec"] },
+      "danger": { "role": "tertiary", "displayName": "Brick State", "canonical": "#a92a20", "tonalRamp": ["#2c0a07", "#52130e", "#7e1d16", "#a92a20", "#c94c42", "#e1847c", "#f4c2bd", "#fae7e4"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Page Hero", "purpose": "Hero band h1 only; fixed rem, never fluid." },
+      "headline": { "displayName": "Section Head", "purpose": "Panel, section and dialog titles." },
+      "title": { "displayName": "Card Title", "purpose": "Card and list item headings." },
+      "body": { "displayName": "Body Copy", "purpose": "Paragraphs, table cells and inputs." },
+      "label": { "displayName": "Caption & Label", "purpose": "Stat labels, table headers, form labels, stamps." },
+      "mono": { "displayName": "Code Mono", "purpose": "Student IDs, room codes, timestamps only." }
+    },
+    "shadows": [
+      { "name": "float", "value": "0 1px 2px rgb(9 32 23 / 0.08)", "purpose": "Small dropdown and menu panels." },
+      { "name": "overlay", "value": "0 1px 2px rgb(9 32 23 / 0.06), 0 8px 20px -10px rgb(9 32 23 / 0.2)", "purpose": "Theme toggle, bell panel, sticky controls." },
+      { "name": "dialog", "value": "0 2px 4px rgb(9 32 23 / 0.1), 0 24px 48px -16px rgb(9 32 23 / 0.34)", "purpose": "Modal dialogs and toasts." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Default ease for hover, focus and press feedback." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.65, 0, 0.35, 1)", "purpose": "Skeleton pulse and symmetric transitions." },
+      { "name": "dur-fast", "value": "150ms", "purpose": "Colour, border and press feedback." },
+      { "name": "dur", "value": "200ms", "purpose": "Theme cross-fade and small movement." }
+    ],
+    "breakpoints": [
+      { "name": "xl", "value": "1240px" },
+      { "name": "lg", "value": "1080px" },
+      { "name": "md", "value": "960px" },
+      { "name": "sm", "value": "760px" },
+      { "name": "xs", "value": "440px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ledger-green filled action for the single main task on a surface.",
+      "html": "<button class=\"ds-btn-primary\">Upload a receipt</button>",
+      "css": ".ds-btn-primary { min-height: 44px; padding: 0.6rem 1.1rem; border: 1px solid #15563f; border-radius: 10px; background: #15563f; color: #fff; font: 600 0.9375rem/1.25 'Public Sans', system-ui, sans-serif; cursor: pointer; transition: background-color 150ms cubic-bezier(0.16,1,0.3,1), scale 150ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { background: #0f4331; } .ds-btn-primary:focus-visible { outline: 2px solid #1a7a58; outline-offset: 2px; } .ds-btn-primary:active { scale: 0.98; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Quiet secondary action with accent stroke on paper.",
+      "html": "<button class=\"ds-btn-outline\">Refresh</button>",
+      "css": ".ds-btn-outline { min-height: 44px; padding: 0.6rem 1.1rem; border: 1px solid #15563f; border-radius: 10px; background: transparent; color: #15563f; font: 600 0.9375rem/1.25 'Public Sans', system-ui, sans-serif; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; } .ds-btn-outline:hover { background: #e3efe8; } .ds-btn-outline:focus-visible { outline: 2px solid #1a7a58; outline-offset: 2px; } .ds-btn-outline:active { scale: 0.98; }"
+    },
+    {
+      "name": "Field Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Standard text field with a 46px target and accent focus halo.",
+      "html": "<label class=\"ds-field\"><span>Student ID</span><input class=\"ds-input\" placeholder=\"2024-00012\" /></label>",
+      "css": ".ds-field { display: grid; gap: 0.35rem; font: 600 0.8125rem 'Public Sans', system-ui, sans-serif; color: #2f4038; } .ds-input { min-height: 46px; padding: 0.65rem 0.85rem; border: 1px solid #b9c6b8; border-radius: 10px; background: #fff; color: #14231c; font: 400 0.9375rem 'Public Sans', system-ui, sans-serif; transition: border-color 150ms ease, box-shadow 150ms ease; } .ds-input::placeholder { color: #5f7268; } .ds-input:hover { border-color: #7e9585; } .ds-input:focus { outline: none; border-color: #15563f; box-shadow: 0 0 0 3px rgb(21 86 63 / 0.18); }"
+    },
+    {
+      "name": "Record Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "White ruled sheet — one border, no shadow, 14px radius.",
+      "html": "<section class=\"ds-panel\"><h2>Your status today</h2><p>You are inside the dormitory. Time in 7:42 AM.</p></section>",
+      "css": ".ds-panel { padding: 1.25rem 1.35rem; border: 1px solid #d8e0d6; border-radius: 14px; background: #fff; color: #14231c; font: 400 0.9375rem/1.55 'Public Sans', system-ui, sans-serif; } .ds-panel h2 { margin: 0 0 0.5rem; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.015em; } .ds-panel p { margin: 0; color: #2f4038; }"
+    },
+    {
+      "name": "Status Stamp Badge",
+      "kind": "chip",
+      "refersTo": "stamp-badge",
+      "description": "Squared double-rule ink stamp for state: present, pending, new.",
+      "html": "<span class=\"ds-stamp\"><span class=\"ds-stamp-dot\"></span>PRESENT</span>",
+      "css": ".ds-stamp { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.28rem 0.68rem; border: 1px solid #16623f; border-radius: 4px; background: #dff1e6; color: #16623f; box-shadow: inset 0 0 0 2px #dff1e6, inset 0 0 0 3px #16623f; font: 600 0.75rem/1.2 'Public Sans', system-ui, sans-serif; letter-spacing: 0.02em; } .ds-stamp-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }"
+    },
+    {
+      "name": "Ledger Table",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Data table on a white sheet: tinted head, double rule under header, tabular numerals.",
+      "html": "<div class=\"ds-table\"><table><thead><tr><th>Date</th><th>Record</th></tr></thead><tbody><tr><td>Dec 17, 2026</td><td>Time in</td></tr><tr><td>Dec 16, 2026</td><td>Time out</td></tr></tbody></table></div>",
+      "css": ".ds-table { overflow-x: auto; } .ds-table table { width: 100%; border: 1px solid #d8e0d6; border-radius: 14px; border-collapse: separate; border-spacing: 0; overflow: hidden; background: #fff; font: 400 0.9375rem/1.5 'Public Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #14231c; } .ds-table th { padding: 0.7rem 0.8rem; text-align: left; background: #e7ece1; border-bottom: 3px double #b9c6b8; color: #56675e; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; } .ds-table td { padding: 0.7rem 0.8rem; border-bottom: 1px solid #d8e0d6; } .ds-table tbody tr:last-child td { border-bottom: 0; } .ds-table tbody tr:hover { background: #f5f8f2; }"
+    },
+    {
+      "name": "Status Panel",
+      "kind": "card",
+      "refersTo": "status-chip",
+      "description": "Flat ledger-green cover sheet with a double-ruled foot and white state stamp.",
+      "html": "<section class=\"ds-status\"><div><h2>Maria Santos</h2><p>Dormer QR pass · Room 3-16</p></div><span class=\"ds-status-chip\">IN</span></section>",
+      "css": ".ds-status { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.25rem; padding: 1.4rem 1.6rem; border: 1px solid #0d3528; border-bottom: 3px double rgb(255 255 255 / 0.3); border-radius: 14px; background: #0d3528; color: #f4f7f2; font-family: 'Public Sans', system-ui, sans-serif; } .ds-status h2 { margin: 0 0 0.3rem; color: #fff; font-size: 1.25rem; font-weight: 600; } .ds-status p { margin: 0; color: #d2e6d9; font-size: 0.875rem; } .ds-status-chip { padding: 0.28rem 0.6rem; border: 1px solid #f4f7f2; border-radius: 4px; box-shadow: inset 0 0 0 2px #0d3528, inset 0 0 0 3px #f4f7f2; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; }"
+    },
+    {
+      "name": "Sidebar Rail",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Docked 264px book-cloth rail with seal, nav links and a raised active state.",
+      "html": "<nav class=\"ds-rail\"><span class=\"ds-brand\">Leyte Normal University</span><a class=\"ds-link is-active\" href=\"#\">Overview</a><a class=\"ds-link\" href=\"#\">Attendance</a><a class=\"ds-link\" href=\"#\">Payments</a></nav>",
+      "css": ".ds-rail { width: 200px; display: grid; gap: 0.25rem; padding: 1rem; background: #0d3528; border-radius: 14px; font: 500 0.9375rem 'Public Sans', system-ui, sans-serif; } .ds-brand { padding-bottom: 0.85rem; color: #fff; font-weight: 700; } .ds-link { padding: 0.6rem 0.75rem; border-radius: 8px; color: #d2e6d9; text-decoration: none; } .ds-link:hover { background: #134635; color: #fff; } .ds-link.is-active { background: #134635; color: #fff; box-shadow: inset 3px 0 0 #8fd8b8; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Dormitory Record Book",
+    "overview": "The portal is a working ledger, not a brochure. Its shell is ledger-green book cloth, the ground is green-tinted paper, and every record sits on a white sheet with one crisp rule and no shadow. Structure carries the authority: double-rule ledger headings, squared double-ring stamps for state, tabular figures for IDs and dates, and one tabular mono face where a number must be read digit by digit. Nothing is decorative that could be a record.\n\nThe register is Operate mode: a workhorse sans at a tight, fixed rem scale, flat surfaces, standard product controls in sentence case, 150–200ms state transitions, and a second neutral layer (the darker green rail) to separate navigation from content. Motion is limited to one quiet hero entrance, hover/press micro-feedback, and the theme cross-fade; there is no scroll choreography, parallax, tilt or card reveal.\n\nThe world stays grounded in the subject: a university dormitory office that keeps gate passes, room checks, payment receipts and conduct records. The LNU seal anchors the rail and auth panel, the faint curved facade line art is the only background texture, and the QR gate pass stays a real scan target — dark ink on white paper in both themes.",
+    "keyCharacteristics": [
+      "Ledger-green book-cloth shell, green-tinted paper ground, white ruled panels.",
+      "Flat: panels carry a single 1px border and no shadow; depth comes from tonal layering only.",
+      "Squared double-rule ink stamps (4px radius) for every state, badge and chip; pills only for small controls.",
+      "Public Sans for everything; Roboto Mono only for student IDs, codes and timestamps.",
+      "Fixed rem type scale, headings never fluid (clamp); sentence-case, standard buttons and controls.",
+      "One signature move: the double-rule ledger line and ink-stamp state treatment."
+    ],
+    "rules": [
+      { "name": "The Stamped State Rule", "body": "State is always a squared double-rule stamp — border plus inset ring, 4px radius, never a pill, never a filled gradient. Pills exist only for small round controls (theme toggle, count bubble).", "section": "colors" },
+      { "name": "The QR Contract Rule", "body": "--navy-900 stays a dark ink in both themes because the attendance script reads it to draw the QR matrix; the QR frame stays white in dark mode.", "section": "colors" },
+      { "name": "The No Kicker Rule", "body": "No eyebrow, overline or kicker text above a heading. The heading leads; dates and sub-labels sit under it.", "section": "typography" },
+      { "name": "The Mono Only For Codes Rule", "body": "Roboto Mono appears only on identifiers, codes and timestamps. Prose, labels and headings stay in Public Sans.", "section": "typography" },
+      { "name": "The One Border Rule", "body": "A sheet gets either a border or a shadow, never both. Cards, panels and tables are bordered and flat; only floating layers cast.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use the tokens in assets/css/portal.css for every colour, radius and duration.",
+      "Do give cards and panels one 1px --line border and no shadow.",
+      "Do render state as a squared double-rule stamp with 4px radius.",
+      "Do keep headings, labels and buttons sentence case with no eyebrow or kicker above a heading.",
+      "Do leave --navy-900 and the QR frame untouched when theming.",
+      "Do keep motion to state feedback of 150–200ms plus the single hero entrance, with prefers-reduced-motion respected.",
+      "Do use the real LNU seal and facade line art; never replacement clip art.",
+      "Do invert the primary button to paper-white fill with shell-deep ink on green shell surfaces (hero band, status panel, auth aside)."
+    ],
+    "donts": [
+      "Don't reintroduce navy/gold gradients, glass/blur, gradient text, hard offset shadows, progress rings or sparklines.",
+      "Don't add scroll-reveal animations to cards or tiles, tilt effects, or carousels.",
+      "Don't use unicode or emoji glyphs as icons; use inline SVG.",
+      "Don't nest cards inside cards or put a one-sided accent bar on a rounded box.",
+      "Don't use strings or grid overlays as background texture unless they come from the record-book world (the double rule and the facade art are the only texture).",
+      "Don't set text below 4.5:1 on paper or ground in either theme, or drop letter-spacing past -0.04em."
+    ]
+  }
+}

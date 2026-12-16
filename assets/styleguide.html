@@ -1,18 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software">
   <head>
     <meta charset="UTF-8" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#00006e" />
+    <meta name="theme-color" content="#0d3528" />
     <title>Style guide | LNU Dormitory Portal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="css/portal.css" />
     <script
@@ -42,8 +44,9 @@
         </div>
         <nav class="nav" aria-label="Style guide navigation">
           <a href="#main-content" aria-current="page">Overview</a
-          ><a href="#buttons">Buttons</a><a href="#cards">Cards</a
-          ><a href="#data">Data</a><a href="#feedback">Feedback</a>
+          ><a href="#foundations">Foundations</a><a href="#buttons">Buttons</a
+          ><a href="#cards">Cards</a><a href="#data">Data</a
+          ><a href="#feedback">Feedback</a>
         </nav>
         <div class="sidebar-footer">
           Design system<br />© <span data-current-year></span> Leyte Normal
@@ -51,16 +54,17 @@
         </div>
       </aside>
       <main class="main-content" id="main-content">
-        <section class="hero-band" data-hero>
-          <span class="eyebrow">Dormitory portal</span>
-          <h1>Rise with integrity, live with excellence.</h1>
+        <section class="hero-band" data-hero aria-labelledby="sg-title">
+          <h1 id="sg-title">Dormitory Record Book</h1>
+          <p class="hero-date">Design system reference</p>
           <p>
-            Attendance, payments and records for every LNU dormer, in one calm
-            place.
+            Ledger-green book cloth, green-tinted paper, white record panels
+            with a single rule, squared state stamps and tabular figures. Public
+            Sans for the work; Roboto Mono for codes and IDs.
           </p>
           <div class="actions">
-            <a class="button secondary" href="#cards">Open dashboard</a
-            ><a class="button ghost" href="#data">View records</a>
+            <a class="button secondary" href="#buttons">Buttons</a
+            ><a class="button ghost" href="#data">Data tables</a>
           </div>
           <p class="tagline" style="margin-top: 2rem">
             Integrity | Excellence | Service
@@ -68,90 +72,112 @@
         </section>
 
         <div class="content-stack" style="margin-top: 2rem">
-          <section class="panel status-panel">
+          <section class="status-panel" aria-label="Status panel demo">
             <div class="identity">
               <span class="status-chip">Account active</span
-              ><strong>Status panel on navy</strong>
-              <p>Secondary and ghost buttons invert automatically.</p>
+              ><strong>Status panel</strong>
+              <p>
+                Flat ledger-green band. Secondary and ghost buttons invert
+                automatically.
+              </p>
             </div>
             <div class="actions">
               <a class="button secondary" href="#">Secondary</a
               ><a class="button ghost" href="#">Ghost</a>
             </div>
           </section>
-          <section class="summary-grid" aria-label="Stats">
+
+          <section
+            id="foundations"
+            class="summary-grid"
+            aria-labelledby="found-title"
+          >
             <article class="panel">
-              <span class="stat-label">Nights logged</span
-              ><span class="stat-value" data-count="128">128</span>
+              <span class="stat-label">Record panels</span>
+              <span class="stat-value">1px rule</span>
+              <p>
+                Paper panels use one border, radius 14px, no drop shadow.
+                Elevation is declared once.
+              </p>
             </article>
             <article class="panel">
-              <span class="stat-label">Payments</span
-              ><span
-                class="stat-value"
-                data-count="12450.50"
-                data-count-prefix="₱"
-                >₱12,450.50</span
-              >
+              <span class="stat-label">State stamps</span>
+              <span class="stat-value">4px</span>
+              <p>
+                Paid, pending and overdue read as squared double-ring ink
+                stamps, not pills.
+              </p>
             </article>
             <article class="panel">
-              <span class="stat-label">Violations</span
-              ><span class="stat-value" data-count="0">0</span>
+              <span class="stat-label">Figures</span>
+              <span class="stat-value tabular">₱12,450.50</span>
+              <p>Amounts, dates and IDs always align on tabular figures.</p>
             </article>
           </section>
         </div>
 
-        <section
-          class="band white"
-          id="buttons"
-          style="margin-top: 2rem; border-radius: 20px"
-        >
-          <div class="section-heading" data-reveal>
-            <span class="eyebrow">Components</span>
-            <h2>Buttons and badges</h2>
-            <p>Pill-shaped, uppercase tracking, press scale .97.</p>
+        <section id="buttons" style="margin-top: 2rem">
+          <div class="section-heading">
+            <h2>Buttons and stamps</h2>
+            <p>
+              Sentence-case labels, radius 10px, 150&ndash;200ms transitions,
+              press scale .97.
+            </p>
           </div>
-          <div class="actions" data-reveal>
+          <div class="actions">
             <button class="button primary" type="button">Primary</button>
-            <button class="button navy" type="button">Navy</button>
+            <button class="button gold" type="button">Gold tint</button>
             <button
-              class="button gold"
+              class="button secondary"
               type="button"
               onclick="
                 Portal.toast('Payment proof submitted', { type: 'success' })
               "
             >
-              Gold · toast
+              Toast
             </button>
-            <button class="button secondary" type="button">Secondary</button>
             <button
               class="button outline"
               type="button"
               data-dialog-open="demo-dialog"
             >
-              Outline · dialog
+              Open dialog
             </button>
             <button class="button ghost" type="button">Ghost</button>
+            <button
+              class="button danger"
+              type="button"
+              onclick="Portal.toast('Entry removed', { type: 'danger' })"
+            >
+              Danger
+            </button>
             <button class="button primary small" type="button">Small</button>
             <button class="button primary" type="button" disabled>
               Disabled
             </button>
+            <button class="button primary" type="button" aria-busy="true">
+              Saving
+            </button>
           </div>
-          <div class="actions" style="margin-top: 1rem" data-reveal>
+          <div class="actions" style="margin-top: 1rem">
             <span class="badge">Neutral</span
             ><span class="badge badge-success">Paid</span
             ><span class="badge badge-warning">Pending</span
             ><span class="badge badge-danger">Overdue</span
             ><span class="badge badge-info">Info</span
-            ><span class="badge badge-navy">Navy</span
-            ><span class="badge badge-gold">Gold</span
+            ><span class="badge badge-navy">Dormitory</span
+            ><span class="badge badge-gold">Office</span
             ><span class="badge badge-outline">Outline</span>
           </div>
         </section>
 
         <section id="cards" style="margin-top: 2.5rem">
           <div class="section-heading">
-            <span class="eyebrow">Announcements</span>
             <h2>Feature cards</h2>
+            <p>
+              One border, 14px radius, one quiet lift on fine pointers. No
+              scroll reveal on tiles.
+            </p>
           </div>
           <div class="card-grid">
             <article class="feature-card">
@@ -175,7 +201,6 @@
               </div>
             </article>
             <article class="feature-card">
-              <div class="feature-card-media"></div>
               <div class="feature-card-body">
                 <div class="meta">
                   <time>Nov 18, 2026</time><span>Payments</span>
@@ -185,7 +210,6 @@
               </div>
             </article>
             <article class="feature-card">
-              <div class="feature-card-media"></div>
               <div class="feature-card-body">
                 <div class="meta">
                   <time>Nov 12, 2026</time><span>Events</span>
@@ -195,16 +219,21 @@
               </div>
             </article>
           </div>
-          <div class="callout" style="margin-top: 1.5rem" data-reveal>
+          <div class="callout" style="margin-top: 1.5rem">
             <h3>Callout panel</h3>
-            <p>Light-blue to white gradient for notices and guidance.</p>
+            <p>
+              Pale ledger tint with a single rule for notices and guidance.
+            </p>
           </div>
         </section>
 
         <section id="data" class="content-stack" style="margin-top: 2.5rem">
-          <section class="panel">
-            <h2>Data table</h2>
-            <p>Wrap in .data-table for the bordered variant.</p>
+          <section class="panel" aria-labelledby="table-title">
+            <h2 id="table-title">Data table</h2>
+            <p>
+              Wrap in .data-table for the ruled variant; the header carries the
+              double ledger rule.
+            </p>
             <div class="data-table table-wrap" style="margin-top: 1rem">
               <table>
                 <thead>
@@ -237,8 +266,30 @@
               </table>
             </div>
           </section>
-          <section class="panel" id="feedback">
-            <h2>Loading skeleton</h2>
+
+          <section class="panel" aria-labelledby="form-title">
+            <h2 id="form-title">Form fields</h2>
+            <form class="form-grid" style="margin-top: 1rem">
+              <label class="field"
+                >Student ID<input placeholder="2024-00001" /><span
+                  class="field-hint"
+                  >Roboto Mono and tabular figures.</span
+                ></label
+              ><label class="field"
+                >Room<select>
+                  <option>3-16</option>
+                </select></label
+              ><label class="field full"
+                >Notes<textarea placeholder="Optional"></textarea
+                ><span class="field-hint"
+                  >Visible to dormitory staff only.</span
+                ></label
+              >
+            </form>
+          </section>
+
+          <section class="panel" id="feedback" aria-labelledby="feedback-title">
+            <h2 id="feedback-title">Loading skeleton</h2>
             <div style="margin-top: 1rem">
               <span class="skeleton skeleton-title"></span
               ><span class="skeleton skeleton-text"></span
@@ -262,23 +313,6 @@
               Records will appear here when the dormitory staff log an event.
             </p>
           </div>
-          <form class="panel">
-            <h2>Form fields</h2>
-            <div class="form-grid" style="margin-top: 1rem">
-              <label class="field"
-                >Student ID<input placeholder="2024-00001" /></label
-              ><label class="field"
-                >Room<select>
-                  <option>3-16</option>
-                </select></label
-              ><label class="field full"
-                >Notes<textarea placeholder="Optional"></textarea
-                ><span class="field-hint"
-                  >Visible to dormitory staff only.</span
-                ></label
-              >
-            </div>
-          </form>
         </section>
       </main>
     </div>

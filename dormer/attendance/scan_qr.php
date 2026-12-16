@@ -4,17 +4,19 @@ require_once __DIR__ . '/../../connection/bootstrap.php';
 require_once __DIR__ . '/../../connection/auth.php';
 require_staff(false);
 ?><!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-type="software">
 
 <head>
   <meta charset="UTF-8">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#00006e">
+  <meta name="theme-color" content="#0d3528">
   <link rel="icon" type="image/png" href="../../assets/images/lnu-logo.png">
   <title>Attendance scanner | Leyte Normal University Dormitory</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="../../assets/css/portal.css">
   <link rel="stylesheet" href="student-kit.css">
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -42,7 +44,6 @@ require_staff(false);
 
     <main class="main-content" id="main-content">
       <section class="hero-band dorm-hero" data-hero aria-labelledby="page-title">
-        <span class="eyebrow">Lobby desk · Attendance</span>
         <h1 id="page-title">Scan dormers in and out</h1>
         <p>Point the camera at a student's QR pass. The system decides time in or time out from their last scan and
           ignores repeat scans within 30 seconds.</p>
@@ -51,7 +52,7 @@ require_staff(false);
       <div class="scanner-layout">
         <section class="panel scanner-panel" aria-labelledby="scanner-title">
           <div class="panel-head">
-            <div><span class="eyebrow">Camera</span>
+            <div>
               <h2 id="scanner-title">Scanner</h2>
               <p>Allow camera access, then hold the pass inside the frame.</p>
             </div>
@@ -62,7 +63,6 @@ require_staff(false);
 
         <div class="content-stack">
           <section class="panel" aria-labelledby="result-title">
-            <span class="eyebrow">Latest scan</span>
             <h2 id="result-title" class="sr-only">Latest scan result</h2>
             <div id="result" class="scan-result" role="status" aria-live="polite">
               <h3>Waiting for a QR pass</h3>
@@ -72,7 +72,7 @@ require_staff(false);
 
           <section class="panel" aria-labelledby="session-title">
             <div class="panel-head">
-              <div><span class="eyebrow">This session</span>
+              <div>
                 <h2 id="session-title">Recent scans at this desk</h2>
               </div>
             </div>

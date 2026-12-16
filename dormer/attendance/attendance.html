@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software">
   <head>
     <meta charset="UTF-8" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#00006e" />
+    <meta name="theme-color" content="#0d3528" />
     <link rel="icon" type="image/png" href="../../assets/images/lnu-logo.png" />
     <title>Attendance | Leyte Normal University Dormitory</title>
     <meta
@@ -17,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="../../assets/css/portal.css" />
     <link rel="stylesheet" href="student-kit.css" />
@@ -112,7 +114,6 @@
             data-lenis-prevent
           >
             <div class="bell-head">
-              <span class="eyebrow">Notifications</span>
               <h2>Latest announcements</h2>
             </div>
             <ul class="bell-list" aria-live="polite"></ul>
@@ -126,7 +127,6 @@
           data-hero
           aria-labelledby="page-title"
         >
-          <span class="eyebrow">Attendance · Gate pass</span>
           <h1 id="page-title">Your pass in and out of the dorm</h1>
           <p>
             Show this QR code at the lobby scanner every time you enter or
@@ -140,7 +140,7 @@
                 >Loading</strong
               ></span
             >
-            <span>Room <strong id="heroRoom">—</strong></span>
+            <span>Room <strong id="heroRoom">–</strong></span>
           </p>
         </section>
 
@@ -148,27 +148,27 @@
           <section class="panel pass-card" aria-labelledby="pass-title">
             <div class="pass-id">
               <div>
-                <span class="eyebrow" id="pass-title">Dormer QR pass</span>
                 <h2 class="pass-name skeleton" id="studentName">
                   Loading your profile
                 </h2>
+                <p class="pass-label" id="pass-title">Dormer QR pass</p>
               </div>
               <dl class="id-list">
                 <div>
                   <dt>Student ID</dt>
-                  <dd class="skeleton" id="studentID">—</dd>
+                  <dd class="skeleton" id="studentID">–</dd>
                 </div>
                 <div>
                   <dt>Room</dt>
-                  <dd class="skeleton" id="studentRoom">—</dd>
+                  <dd class="skeleton" id="studentRoom">–</dd>
                 </div>
                 <div>
                   <dt>Year level</dt>
-                  <dd class="skeleton" id="studentYear">—</dd>
+                  <dd class="skeleton" id="studentYear">–</dd>
                 </div>
                 <div>
                   <dt>Home address</dt>
-                  <dd class="skeleton" id="studentAddress">—</dd>
+                  <dd class="skeleton" id="studentAddress">–</dd>
                 </div>
               </dl>
               <p class="field-error" id="profileError" role="alert" hidden></p>
@@ -193,7 +193,7 @@
             </div>
             <div class="qr-side">
               <p class="qr-room" id="qrRoom">
-                <span class="skeleton">Room —</span>
+                <span class="skeleton">Room –</span>
               </p>
               <div
                 class="qr-frame"
@@ -213,14 +213,14 @@
           <section class="summary-grid" aria-label="Attendance summary">
             <article class="panel stat-card">
               <span class="stat-label">Your status</span>
-              <span class="stat-word skeleton" id="statStatus">—</span>
+              <span class="stat-word skeleton" id="statStatus">–</span>
               <p class="stat-note" id="statStatusNote">
                 Based on today's scans.
               </p>
             </article>
             <article class="panel stat-card">
               <span class="stat-label">Last scan</span>
-              <span class="stat-word skeleton" id="statLast">—</span>
+              <span class="stat-word skeleton" id="statLast">–</span>
               <p class="stat-note" id="statLastNote">
                 Lobby scanner, main entrance.
               </p>
@@ -237,7 +237,6 @@
           <section class="panel" aria-labelledby="history-title">
             <div class="panel-head">
               <div>
-                <span class="eyebrow">Recent activity</span>
                 <h2 id="history-title">Time in and time out</h2>
                 <p>Your latest scans at the dormitory lobby, newest first.</p>
               </div>
@@ -277,7 +276,6 @@
     <dialog class="dialog" id="qrDialog" aria-labelledby="qrDialogTitle">
       <div class="dialog-header">
         <div>
-          <span class="eyebrow">LNU Dormitory</span>
           <h2 id="qrDialogTitle">Gate pass</h2>
         </div>
         <button
@@ -301,7 +299,7 @@
         </button>
       </div>
       <div class="dialog-body qr-dialog-body">
-        <p class="qr-room" id="qrRoomLarge">Room —</p>
+        <p class="qr-room" id="qrRoomLarge">Room –</p>
         <div
           class="qr-frame"
           id="qrLarge"
@@ -313,19 +311,19 @@
         <dl class="id-list">
           <div>
             <dt>Name</dt>
-            <dd id="modalStudentName">—</dd>
+            <dd id="modalStudentName">–</dd>
           </div>
           <div>
             <dt>Student ID</dt>
-            <dd id="modalStudentID">—</dd>
+            <dd id="modalStudentID">–</dd>
           </div>
           <div>
             <dt>Room</dt>
-            <dd id="modalRoom">—</dd>
+            <dd id="modalRoom">–</dd>
           </div>
           <div>
             <dt>Year level</dt>
-            <dd id="modalYear">—</dd>
+            <dd id="modalYear">–</dd>
           </div>
         </dl>
       </div>

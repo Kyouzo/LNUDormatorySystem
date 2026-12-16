@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software">
   <head>
     <meta charset="UTF-8" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
     />
-    <meta name="theme-color" content="#00006e" />
+    <meta name="theme-color" content="#0d3528" />
     <title>Student Violation | LNU Dorm Administrator</title>
     <meta
       name="description"
@@ -16,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/portal.css" />
     <link rel="stylesheet" href="violations.css" />
@@ -46,7 +48,6 @@
           data-hero
           aria-labelledby="page-title"
         >
-          <span class="eyebrow">Dormitory office</span>
           <h1 id="page-title">Student conduct and registrations</h1>
           <p>
             Log violations and absences, review each dormer's record, and
@@ -71,7 +72,6 @@
           <section class="panel" id="students" aria-labelledby="students-title">
             <div class="panel-head">
               <div>
-                <span class="eyebrow">Conduct</span>
                 <h2 id="students-title">Dormers</h2>
                 <p>
                   Search by name, student ID or room, then log a violation or
@@ -218,7 +218,6 @@
           <section class="panel" id="registrations" aria-labelledby="reg-title">
             <div class="panel-head">
               <div>
-                <span class="eyebrow">Admissions</span>
                 <h2 id="reg-title">
                   Pending registrations
                   <span class="badge badge-gold" id="reg-count" hidden>0</span>
@@ -262,7 +261,6 @@
     <dialog class="dialog" id="violation-dialog" aria-labelledby="vd-title">
       <div class="dialog-header">
         <div>
-          <span class="eyebrow">Log a violation</span>
           <h2 id="vd-title">Dormer</h2>
         </div>
         <button

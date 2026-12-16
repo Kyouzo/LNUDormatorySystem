@@ -20,7 +20,7 @@
   temp.id = "temp-dialog";
   temp.setAttribute("aria-labelledby", "tp-title");
   temp.innerHTML =
-    '<div class="dialog-header"><div><span class="eyebrow">Account created</span><h2 id="tp-title">Hand over this password</h2></div>' +
+    '<div class="dialog-header"><div><h2 id="tp-title">Hand over this password</h2><p class="dialog-sub">Account created</p></div>' +
     '<button class="icon-button" type="button" data-dialog-close aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
     '<div class="dialog-body"><p id="tp-text"></p><div class="temp-password"><code id="tp-code"></code><button class="button secondary small" type="button" id="tp-copy">Copy</button></div></div>' +
     '<div class="dialog-actions"><button class="button primary" type="button" data-dialog-close>Done</button></div>';

@@ -1,7 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software">
   <head>
     <meta charset="UTF-8" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
@@ -11,12 +13,12 @@
       name="description"
       content="Create your Leyte Normal University dormitory record."
     />
-    <meta name="theme-color" content="#00006e" />
+    <meta name="theme-color" content="#0d3528" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="../assets/css/portal.css" />
     <link rel="stylesheet" href="../login/login.css" />
@@ -41,11 +43,16 @@
         <aside
           class="login-aside"
           data-hero
-          data-hero-lines
           aria-label="How registration works"
         >
-          <p class="eyebrow">Leyte Normal University</p>
           <div>
+            <img
+              class="login-aside-seal"
+              src="../assets/images/lnu-logo.png"
+              alt=""
+              width="60"
+              height="60"
+            />
             <p class="login-aside-title">Your dormitory record</p>
             <ol class="login-steps">
               <li>
@@ -255,7 +262,12 @@
                     admissions office.</span
                   >
                   <div class="slip-preview" id="slip-preview" hidden>
-                    <img id="slip-thumb" alt="" hidden />
+                    <img
+                      id="slip-thumb"
+                      src="../assets/images/lnu-logo.png"
+                      alt=""
+                      hidden
+                    />
                     <span
                       class="slip-icon"
                       id="slip-pdf"
@@ -339,7 +351,7 @@
                 </div>
               </div>
               <button
-                class="button outline full"
+                class="button primary full"
                 type="submit"
                 id="register-submit"
               >

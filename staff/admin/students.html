@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software">
   <head>
     <meta charset="UTF-8" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
     />
-    <meta name="theme-color" content="#00006e" />
+    <meta name="theme-color" content="#0d3528" />
     <title>Manage Students | LNU Dorm Administrator</title>
     <meta
       name="description"
@@ -16,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="../../assets/css/portal.css" />
     <link rel="stylesheet" href="../violations.css" />
@@ -46,7 +48,6 @@
           data-hero
           aria-labelledby="page-title"
         >
-          <span class="eyebrow">Manage</span>
           <h1 id="page-title">Manage Students</h1>
           <p>
             Approve new registrations, enroll validated students in a room, and
@@ -68,7 +69,6 @@
           <section class="panel" id="registrations" aria-labelledby="reg-title">
             <div class="panel-head">
               <div>
-                <span class="eyebrow">Admissions</span>
                 <h2 id="reg-title">
                   Pending registrations
                   <span class="badge badge-gold" id="reg-count" hidden>0</span>
@@ -103,7 +103,6 @@
           <section class="panel" id="unenrolled" aria-labelledby="un-title">
             <div class="panel-head">
               <div>
-                <span class="eyebrow">Validated</span>
                 <h2 id="un-title">List of students</h2>
                 <p>
                   Approved students who do not have a room yet. Open one to
@@ -167,7 +166,6 @@
           <section class="panel" id="enrolled" aria-labelledby="en-title">
             <div class="panel-head">
               <div>
-                <span class="eyebrow">In the dorms</span>
                 <h2 id="en-title">Students enrolled in dorms</h2>
                 <p>
                   Open a student to view their record or change their name, year
@@ -235,8 +233,8 @@
     <dialog class="dialog wide" id="student-dialog" aria-labelledby="sd-title">
       <div class="dialog-header">
         <div>
-          <span class="eyebrow" id="sd-eyebrow">Student</span>
           <h2 id="sd-title">Student</h2>
+          <p class="dialog-sub" id="sd-eyebrow">Student</p>
         </div>
         <button
           class="icon-button"

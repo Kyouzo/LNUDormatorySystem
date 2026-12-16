@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software">
   <head>
     <meta charset="UTF-8" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#00006e" />
+    <meta name="theme-color" content="#0d3528" />
     <link rel="icon" type="image/png" href="../../assets/images/lnu-logo.png" />
     <title>Home | LNU Dormitory Security</title>
     <meta
@@ -17,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="../../assets/css/portal.css" />
     <link rel="stylesheet" href="../../dormer/attendance/student-kit.css" />
@@ -122,8 +124,8 @@
           data-hero
           aria-labelledby="page-title"
         >
-          <span class="eyebrow" data-today>Today</span>
           <h1 id="page-title">Welcome, <span data-me-name>…</span></h1>
+          <p class="hero-date" data-today>Today</p>
           <p>
             <span data-me-role>Security Personnel</span> · Leyte Normal
             University Dormitory
@@ -136,7 +138,6 @@
           <section class="panel" aria-labelledby="ann-title">
             <div class="panel-head">
               <div>
-                <span class="eyebrow">From the dorm office</span>
                 <h2 id="ann-title">Latest announcements</h2>
               </div>
             </div>
@@ -148,7 +149,6 @@
           <section class="panel" aria-labelledby="att-title">
             <div class="panel-head">
               <div>
-                <span class="eyebrow">Today</span>
                 <h2 id="att-title">Attendance</h2>
               </div>
               <a class="button outline small" href="attendance.html"

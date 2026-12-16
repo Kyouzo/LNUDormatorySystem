@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software">
   <head>
     <meta charset="UTF-8" />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
     />
-    <meta name="theme-color" content="#00006e" />
+    <meta name="theme-color" content="#0d3528" />
     <title>Proof of Payment | LNU Dorm Administrator</title>
     <meta
       name="description"
@@ -16,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
     />
     <link rel="stylesheet" href="../../assets/css/portal.css" />
     <link rel="stylesheet" href="../violations.css" />
@@ -46,7 +48,6 @@
           data-hero
           aria-labelledby="page-title"
         >
-          <span class="eyebrow">Manage</span>
           <h1 id="page-title">Proof of Payment</h1>
           <p>
             Check each dormer's uploaded proof and mark it recorded once the
@@ -63,7 +64,6 @@
           <section class="panel" aria-labelledby="pp-title">
             <div class="panel-head">
               <div>
-                <span class="eyebrow">Records</span>
                 <h2 id="pp-title">Proofs records</h2>
                 <p>
                   One row per dormer. The status follows their latest upload.
@@ -156,7 +156,6 @@
     <dialog class="dialog wide" id="proof-dialog" aria-labelledby="pd-title">
       <div class="dialog-header">
         <div>
-          <span class="eyebrow">Proof of payment</span>
           <h2 id="pd-title">Dormer</h2>
         </div>
         <button
